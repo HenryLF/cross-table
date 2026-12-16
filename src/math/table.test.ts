@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { analyze, parseCount, withTotals } from "./table";
+import { analyze, parseCount, randomKnown, withTotals } from "./table";
 
 const _ = null;
 
@@ -107,4 +107,14 @@ test("three by three", () => {
   expect(analyze(3, 3, known)).toEqual({ kind: "incomplete", missing: 1 });
   known[3]![0] = 12;
   expect(analyze(3, 3, known)).toEqual({ kind: "solvable", solution });
+});
+
+test("randomKnown gives a solvable table with no redundant number", () => {
+  for (const [rows, cols] of [[2, 2], [2, 3], [3, 3], [5, 5]] as const) {
+    for (let i = 0; i < 25; i++) {
+      const known = randomKnown(rows, cols);
+      expect(analyze(rows, cols, known).kind).toBe("solvable");
+      expect(known.flat().filter((v) => v !== null)).toHaveLength(rows * cols);
+    }
+  }
 });

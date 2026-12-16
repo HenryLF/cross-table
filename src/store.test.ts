@@ -71,3 +71,20 @@ test("adding and removing categories keeps the totals last", () => {
   s().removeRow(0); // already at the minimum
   expect(s().rowNames).toHaveLength(2);
 });
+
+test("a random table skips step 1 with names from a theme", () => {
+  const before = s().rowNames;
+  s().startRandom();
+  s().startFill();
+  expect(s().phase).toBe("fill");
+  expect(s().rowNames).not.toEqual(before);
+  expect(s().unit).not.toBe("");
+  const rows = s().rowNames.length;
+  const cols = s().colNames.length;
+  expect(s().given).toHaveLength(rows + 1);
+  expect(s().given[0]).toHaveLength(cols + 1);
+  expect(s().given.flat().filter((text) => text !== "")).toHaveLength(rows * cols);
+  const names = s().rowNames;
+  s().startRandom(); // step 1 only
+  expect(s().rowNames).toBe(names);
+});

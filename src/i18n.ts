@@ -35,6 +35,8 @@ const en = {
     "A part is larger than its total. Check the numbers against the exercise.",
   "setup.solvable": "Good! The table can now be completed.",
   "setup.start": "Complete the table",
+  "setup.random": "Random table",
+  "setup.randomHelp": "No exercise at hand? Get a random one and go straight to step 2.",
   "fill.title": "2. Complete the table",
   "fill.help":
     "Work out the missing numbers. Type an answer, then press Enter to check it.",
@@ -91,6 +93,9 @@ const fr: Record<MessageKey, string> = {
     "Une partie est plus grande que son total. Vérifie les nombres avec l'énoncé.",
   "setup.solvable": "Bravo ! Le tableau peut maintenant être complété.",
   "setup.start": "Compléter le tableau",
+  "setup.random": "Tableau aléatoire",
+  "setup.randomHelp":
+    "Pas d'énoncé sous la main\u00a0? Obtiens un exercice au hasard et passe directement à l'étape 2.",
   "fill.title": "2. Compléter le tableau",
   "fill.help":
     "Calcule les nombres manquants. Écris une réponse, puis appuie sur Entrée pour la vérifier.",

@@ -26,13 +26,13 @@ const plain = (tex: string) => tex.replace(/\\textcolor\{#\w+\}\{(\d+)\}/g, "$1"
 
 test("proportionTex", () => {
   expect(plain(proportionTex(proportion(12, 30)!, "en"))).toBe(
-    "\\dfrac{12}{30} = \\dfrac{12 \\div 6}{30 \\div 6} = \\dfrac{2}{5} = 40\\,\\%",
+    "\\dfrac{12}{30} = \\textcolor{#6b7280}{\\small \\dfrac{2 \\times \\cancel{6}}{5 \\times \\cancel{6}}} = \\dfrac{2}{5} = 40\\,\\%",
   );
   expect(plain(proportionTex(proportion(1, 3)!, "fr"))).toBe(
     "\\dfrac{1}{3} \\approx 33{,}33\\,\\%",
   );
   expect(plain(proportionTex(proportion(30, 30)!, "en"))).toBe(
-    "\\dfrac{30}{30} = \\dfrac{30 \\div 30}{30 \\div 30} = 1 = 100\\,\\%",
+    "\\dfrac{30}{30} = \\textcolor{#6b7280}{\\small \\dfrac{1 \\times \\cancel{30}}{1 \\times \\cancel{30}}} = 1 = 100\\,\\%",
   );
   expect(plain(proportionTex(proportion(0, 30)!, "en"))).toBe(
     "\\dfrac{0}{30} = 0 = 0\\,\\%",

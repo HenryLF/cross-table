@@ -4,7 +4,7 @@ import type { Lang } from "../lang";
 export interface Proportion {
   part: number;
   whole: number; // > 0
-  divisor: number; // what numerator and denominator are both divided by
+  divisor: number; // the common factor of numerator and denominator
   n: number; // reduced numerator
   d: number; // reduced denominator
   percent: number; // rounded to 2 decimals
@@ -33,6 +33,7 @@ export function formatNumber(value: number, lang: Lang): string {
 
 export const PART_COLOR = "#b45309";
 export const WHOLE_COLOR = "#1d4ed8";
+export const STEP_COLOR = "#6b7280";
 
 /** The chain "fraction = reduced fraction = percentage" in TeX. */
 export function proportionTex(p: Proportion, lang: Lang): string {
@@ -40,8 +41,11 @@ export function proportionTex(p: Proportion, lang: Lang): string {
     `\\dfrac{\\textcolor{${PART_COLOR}}{${p.part}}}{\\textcolor{${WHOLE_COLOR}}{${p.whole}}}`,
   ];
   if (p.divisor > 1 && p.part > 0) {
+    // Both numbers written as products, with the common factor crossed out.
+    const common = `\\cancel{${p.divisor}}`;
+    // Greyed out and smaller: it is working, not a result.
     steps.push(
-      `\\dfrac{${p.part} \\div ${p.divisor}}{${p.whole} \\div ${p.divisor}}`,
+      `\\textcolor{${STEP_COLOR}}{\\small \\dfrac{${p.n} \\times ${common}}{${p.d} \\times ${common}}}`,
     );
   }
   if (p.d === 1) steps.push(String(p.n));

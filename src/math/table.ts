@@ -113,3 +113,45 @@ export function analyze(
   for (let i = 0; i < rows; i++) grid.push(inner.slice(i * cols, (i + 1) * cols));
   return { kind: "solvable", solution: withTotals(grid) };
 }
+
+/**
+ * A random exercise: a full table, and just enough known numbers to solve it.
+ * Returns the known numbers; `analyze` on them is always "solvable".
+ *
+ * The cells are visited in random order and one is kept only when it brings
+ * new information, so no known number is redundant.
+ */
+export function randomKnown(
+  rows: number,
+  cols: number,
+  random: () => number = Math.random,
+): (number | null)[][] {
+  const inner: number[][] = [];
+  for (let i = 0; i < rows; i++) {
+    const row: number[] = [];
+    for (let j = 0; j < cols; j++) row.push(1 + Math.floor(random() * 30));
+    inner.push(row);
+  }
+  const solution = withTotals(inner);
+
+  const cells: [number, number][] = [];
+  for (let r = 0; r <= rows; r++) {
+    for (let c = 0; c <= cols; c++) cells.push([r, c]);
+  }
+  for (let i = cells.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [cells[i], cells[j]] = [cells[j]!, cells[i]!];
+  }
+
+  const known: (number | null)[][] = solution.map((row) => row.map(() => null));
+  let missing = rows * cols;
+  for (const [r, c] of cells) {
+    if (missing === 0) break;
+    known[r]![c] = solution[r]![c]!;
+    const analysis = analyze(rows, cols, known);
+    const left = analysis.kind === "incomplete" ? analysis.missing : 0;
+    if (left < missing) missing = left;
+    else known[r]![c] = null; // redundant
+  }
+  return known;
+}

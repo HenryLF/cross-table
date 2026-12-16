@@ -5,7 +5,9 @@ import {
   MAX_CATEGORIES,
   MIN_CATEGORIES,
   parseCount,
+  randomKnown,
 } from "./math/table";
+import { randomTheme } from "./themes";
 
 // The three steps of the app.
 // - setup: name the categories and enter the numbers of the exercise.
@@ -44,6 +46,7 @@ interface TableState {
   removeCol: (index: number) => void;
   setGiven: (r: number, c: number, text: string) => void;
   startFill: () => void;
+  startRandom: () => void;
   setAnswer: (r: number, c: number, text: string) => void;
   checkAnswer: (r: number, c: number) => void;
   selectPart: (r: number, c: number) => void;
@@ -182,6 +185,21 @@ export const useTable = create<TableState>()((set) => ({
         checked: grid(rows + 1, cols + 1, false),
         part: { r: 0, c: 0 },
         whole: { r: rows, c: cols },
+      };
+    }),
+
+  // Replaces step 1 with a random exercise: names from a ready-made theme
+  // (which also decides the size of the table) and just enough numbers.
+  startRandom: () =>
+    set((s) => {
+      if (s.phase !== "setup") return s;
+      const picked = randomTheme(s.lang, s);
+      const known = randomKnown(picked.rowNames.length, picked.colNames.length);
+      return {
+        unit: picked.unit,
+        rowNames: [...picked.rowNames],
+        colNames: [...picked.colNames],
+        given: known.map((row) => row.map((v) => (v === null ? "" : String(v)))),
       };
     }),
 

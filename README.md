@@ -6,6 +6,8 @@ numbers given and the rest to work out.
 
 1. **Enter the data** — rename the rows and columns (2 to 5 of each) and type
    the numbers the exercise gives. The app says when the table can be solved.
+   "Random table" skips this step with a generated exercise (names from
+   `src/themes.ts`, random numbers).
 2. **Complete the table** — fill in the missing cells; each answer is checked
    on Enter or when leaving the cell.
 3. **Explore proportions** — pick an inner cell (the part) and a total (the

@@ -11,6 +11,7 @@ export default function SetupPanel() {
   const unit = useTable((s) => s.unit);
   const setUnit = useTable((s) => s.setUnit);
   const startFill = useTable((s) => s.startFill);
+  const startRandom = useTable((s) => s.startRandom);
 
   const known = parseGiven(given);
   const analysis = known === null ? null : analyze(rows, cols, known);
@@ -54,6 +55,17 @@ export default function SetupPanel() {
         onClick={startFill}
       >
         {t("setup.start")}
+      </button>
+      <p class="panel__text panel__text--rule">{t("setup.randomHelp")}</p>
+      <button
+        type="button"
+        class="button"
+        onClick={() => {
+          startRandom();
+          startFill();
+        }}
+      >
+        {t("setup.random")}
       </button>
       <Actions />
     </section>
