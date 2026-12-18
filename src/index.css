@@ -376,6 +376,21 @@ input:focus-visible {
   border-top: 1px solid var(--line);
 }
 
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pick .toggle__button--part.toggle__button--active {
+  background: var(--part);
+}
+
+.pick .toggle__button--whole.toggle__button--active {
+  background: var(--whole);
+}
+
 .panel__progress {
   width: 100%;
   accent-color: var(--accent);

@@ -20,6 +20,9 @@ export interface CellRef {
   c: number;
 }
 
+// Step 3: a row or column total can be the part or the whole.
+export type PickMode = "part" | "whole";
+
 export type CellStatus = "given" | "correct" | "wrong" | "pending";
 
 // Every grid is (rows + 1) x (cols + 1): the last row and the last column
@@ -34,8 +37,11 @@ interface TableState {
   answers: string[][]; // step 2, as typed
   checked: boolean[][]; // step 2: the student has confirmed this answer
   solution: number[][] | null;
-  part: CellRef; // step 3: an inner cell
-  whole: CellRef; // step 3: a total that contains `part`
+  // Step 3. The part is an inner cell, or a row/column total (then the whole
+  // is the grand total). The whole is a total that contains the part.
+  part: CellRef;
+  whole: CellRef;
+  pick: PickMode; // what a click on a row/column total chooses
   setLang: (lang: Lang) => void;
   setRowName: (index: number, name: string) => void;
   setColName: (index: number, name: string) => void;
@@ -51,6 +57,7 @@ interface TableState {
   checkAnswer: (r: number, c: number) => void;
   selectPart: (r: number, c: number) => void;
   selectWhole: (r: number, c: number) => void;
+  setPick: (pick: PickMode) => void;
   editData: () => void;
   reset: () => void;
 }
@@ -107,6 +114,7 @@ function fresh(lang: Lang) {
     solution: null,
     part: { r: 0, c: 0 },
     whole: { r: rows - 1, c: cols - 1 },
+    pick: "whole" as PickMode,
   };
 }
 
@@ -185,6 +193,7 @@ export const useTable = create<TableState>()((set) => ({
         checked: grid(rows + 1, cols + 1, false),
         part: { r: 0, c: 0 },
         whole: { r: rows, c: cols },
+        pick: "whole",
       };
     }),
 
@@ -228,7 +237,11 @@ export const useTable = create<TableState>()((set) => ({
     set((s) => {
       const rows = s.rowNames.length;
       const cols = s.colNames.length;
+      if (r === rows && c === cols) return s; // the grand total is never a part
+      // A row or column total is only a part of the grand total.
       const contains =
+        r < rows &&
+        c < cols &&
         (s.whole.r === rows || s.whole.r === r) &&
         (s.whole.c === cols || s.whole.c === c);
       return {
@@ -237,13 +250,20 @@ export const useTable = create<TableState>()((set) => ({
       };
     }),
   selectWhole: (r, c) =>
-    set((s) => ({
-      whole: { r, c },
-      part: {
-        r: r < s.rowNames.length ? r : s.part.r,
-        c: c < s.colNames.length ? c : s.part.c,
-      },
-    })),
+    set((s) => {
+      const rows = s.rowNames.length;
+      const cols = s.colNames.length;
+      if (r === rows && c === cols) return { whole: { r, c } };
+      // A row or column total: the part moves to an inner cell of that line.
+      return {
+        whole: { r, c },
+        part: {
+          r: r < rows ? r : s.part.r < rows ? s.part.r : 0,
+          c: c < cols ? c : s.part.c < cols ? s.part.c : 0,
+        },
+      };
+    }),
+  setPick: (pick) => set({ pick }),
 
   editData: () => set({ phase: "setup" }),
   reset: () => set((s) => fresh(s.lang)),

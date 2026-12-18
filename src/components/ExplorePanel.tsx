@@ -4,6 +4,7 @@ import { proportion, proportionTex } from "../math/proportion";
 import { useTable } from "../store";
 import Actions from "./Actions";
 import KaTeX from "./KaTeX";
+import PickToggle from "./PickToggle";
 
 export default function ExplorePanel() {
   const t = useT();
@@ -20,6 +21,18 @@ export default function ExplorePanel() {
   const wholeValue = solution?.[whole.r]?.[whole.c] ?? 0;
   const result = proportion(partValue, wholeValue);
 
+  // The part is an inner cell (both criteria), or a row or column total
+  // (one criterion).
+  const partName =
+    part.c >= cols
+      ? t("explore.one", { name: labels.row(part.r) })
+      : part.r >= rows
+        ? t("explore.one", { name: labels.col(part.c) })
+        : t("explore.both", {
+            row: labels.row(part.r),
+            col: labels.col(part.c),
+          });
+
   // The whole is a row total, a column total, or the grand total.
   const wholeName =
     whole.r < rows
@@ -35,14 +48,11 @@ export default function ExplorePanel() {
         {t("explore.done")}
       </p>
       <p class="panel__text">{t("explore.help")}</p>
+      <PickToggle />
       <div class="proportion" aria-live="polite">
         <p class="proportion__sentence">
           <span class="proportion__part">
-            <strong>{partValue}</strong> {unit}{" "}
-            {t("explore.both", {
-              row: labels.row(part.r),
-              col: labels.col(part.c),
-            })}
+            <strong>{partValue}</strong> {unit} {partName}
           </span>{" "}
           {t("explore.outOf")}{" "}
           <span class="proportion__whole">

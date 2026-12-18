@@ -47,7 +47,10 @@ const en = {
   "explore.title": "3. Explore proportions",
   "explore.done": "Well done, the table is complete!",
   "explore.help":
-    "Click a cell inside the table (the part), then a total (the whole).",
+    "Click a cell inside the table (the part), then a total (the whole). A row or column total can also be the part of the grand total.",
+  "explore.pick": "A click on a row or column total chooses:",
+  "explore.pickPart": "the part",
+  "explore.pickWhole": "the whole",
   "explore.part": "Part",
   "explore.whole": "Whole",
   "explore.both": "“{row}” and “{col}”",
@@ -107,7 +110,10 @@ const fr: Record<MessageKey, string> = {
   "explore.title": "3. Explorer les proportions",
   "explore.done": "Bravo, le tableau est complet !",
   "explore.help":
-    "Clique sur une case à l'intérieur du tableau (la partie), puis sur un total (le tout).",
+    "Clique sur une case à l'intérieur du tableau (la partie), puis sur un total (le tout). Le total d'une ligne ou d'une colonne peut aussi être la partie du total général.",
+  "explore.pick": "Un clic sur le total d'une ligne ou d'une colonne choisit\u00a0:",
+  "explore.pickPart": "la partie",
+  "explore.pickWhole": "le tout",
   "explore.part": "Partie",
   "explore.whole": "Tout",
   "explore.both": "« {row} » et « {col} »",

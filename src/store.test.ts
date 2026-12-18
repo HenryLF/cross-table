@@ -88,3 +88,21 @@ test("a random table skips step 1 with names from a theme", () => {
   s().startRandom(); // step 1 only
   expect(s().rowNames).toBe(names);
 });
+
+test("a row or column total can be the part of the grand total", () => {
+  enter([["12", "18", "30"], ["8", "12", "20"], ["20", "30", "50"]]);
+  s().startFill();
+  s().selectWhole(0, 2); // whole: total of row 0
+  s().selectPart(1, 2); // part: total of row 1
+  expect(s().part).toEqual({ r: 1, c: 2 });
+  expect(s().whole).toEqual({ r: 2, c: 2 }); // forced to the grand total
+  s().selectPart(2, 2); // the grand total is never a part
+  expect(s().part).toEqual({ r: 1, c: 2 });
+  s().selectWhole(2, 2); // grand total again: the part stays
+  expect(s().part).toEqual({ r: 1, c: 2 });
+  s().selectWhole(2, 1); // total of column 1: the part moves inside it
+  expect(s().part).toEqual({ r: 1, c: 1 });
+  s().selectPart(2, 0); // part: total of column 0
+  s().selectWhole(2, 1);
+  expect(s().part).toEqual({ r: 0, c: 1 });
+});

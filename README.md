@@ -10,8 +10,8 @@ numbers given and the rest to work out.
    `src/themes.ts`, random numbers).
 2. **Complete the table** — fill in the missing cells; each answer is checked
    on Enter or when leaving the cell.
-3. **Explore proportions** — pick an inner cell (the part) and a total (the
-   whole): the app writes the proportion as a sentence, a fraction, its
+3. **Explore proportions** — pick a part (an inner cell, or a row or column
+   total) and a whole (a total): the app writes the proportion as a sentence, a fraction, its
    reduction and a percentage.
 
 The interface is in English and French.
